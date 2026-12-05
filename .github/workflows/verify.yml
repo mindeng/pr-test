@@ -3,14 +3,24 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/verify.yml'
+      - 'steps.mjs'
+      - 'steps.test.mjs'
+      - 'fail-main-ci'
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: node --test
-      - if: github.event_name == 'push'
+      - if: github.event_name != 'pull_request'
         run: test ! -f fail-main-ci
