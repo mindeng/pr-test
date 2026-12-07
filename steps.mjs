@@ -1,3 +1,3 @@
 export function deliverySteps() {
-  return ["prepare", "build", "notify"];
+  return ["prepare", "build", "review", "notify"];
 }
