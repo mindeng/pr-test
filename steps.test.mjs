@@ -15,3 +15,7 @@ test("delivery reviews before notifying", () => {
   assert.notEqual(notifyIndex, -1, "delivery must include a notify step");
   assert.ok(reviewIndex < notifyIndex, "review must come before notify");
 });
+
+test("delivery has exactly one review step", () => {
+  assert.equal(deliverySteps().filter(step => step === "review").length, 1);
+});
