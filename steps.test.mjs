@@ -1,3 +1,4 @@
+// Shared delivery fixture.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deliverySteps } from "./steps.mjs";
