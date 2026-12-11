@@ -5,3 +5,13 @@ import { deliverySteps } from "./steps.mjs";
 test("delivery keeps the required preparation and build", () => {
   assert.deepEqual(deliverySteps().slice(0, 2), ["prepare", "build"]);
 });
+
+test("delivery reviews before notifying", () => {
+  const steps = deliverySteps();
+  const reviewIndex = steps.indexOf("review");
+  const notifyIndex = steps.indexOf("notify");
+
+  assert.notEqual(reviewIndex, -1, "delivery must include a review step");
+  assert.notEqual(notifyIndex, -1, "delivery must include a notify step");
+  assert.ok(reviewIndex < notifyIndex, "review must come before notify");
+});
