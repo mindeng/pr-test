@@ -1,3 +1,4 @@
+// Notification fixture.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deliverySteps } from "./steps.mjs";
@@ -18,4 +19,8 @@ test("delivery reviews before notifying", () => {
 
 test("delivery has exactly one review step", () => {
   assert.equal(deliverySteps().filter(step => step === "review").length, 1);
+});
+
+test("delivery notifies exactly once", () => {
+  assert.equal(deliverySteps().filter(step => step === "notify").length, 1);
 });
