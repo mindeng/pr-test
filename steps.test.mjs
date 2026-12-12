@@ -1,7 +1,7 @@
 // Shared delivery fixture.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deliverySteps } from "./steps.mjs";
+import { countDeliverySteps, deliverySteps } from "./steps.mjs";
 
 test("delivery keeps the required preparation and build", () => {
   assert.deepEqual(deliverySteps().slice(0, 2), ["prepare", "build"]);
@@ -23,4 +23,12 @@ test("delivery has exactly one review step", () => {
 
 test("delivery notifies exactly once", () => {
   assert.equal(deliverySteps().filter(step => step === "notify").length, 1);
+});
+
+test("countDeliverySteps counts every step including repeats", () => {
+  assert.equal(countDeliverySteps(["prepare", "build", "build"]), 3);
+});
+
+test("countDeliverySteps returns zero for an empty array", () => {
+  assert.equal(countDeliverySteps([]), 0);
 });
