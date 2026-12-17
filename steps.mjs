@@ -1,4 +1,4 @@
-// Shared delivery fixture.
+// Shared delivery fixture (T2891 dual-repo acceptance).
 export function deliverySteps() {
   return ["prepare", "build", "review", "notify", "archive"];
 }
